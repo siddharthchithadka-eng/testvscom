@@ -1,0 +1,18 @@
+# Visual Studio user & cache files
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# Build outputs & temporary TwinCAT/PLC files
+_CompileInfo/
+_Boot/
+*.tpy
+*.tclrs
+*.plcproj.bak
+*.tsproj.bak
+*.xti.bak
+*.library
+*.compiled-library

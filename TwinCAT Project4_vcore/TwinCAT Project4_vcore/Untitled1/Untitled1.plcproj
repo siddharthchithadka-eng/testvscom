@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <FileVersion>1.0.0.0</FileVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{db37b206-0a9c-407f-a5fd-0188868cb37e}</ProjectGuid>
+    <DownloadApplicationInfo>true</DownloadApplicationInfo>
+    <WriteProductVersion>false</WriteProductVersion>
+    <GenerateTpy>false</GenerateTpy>
+    <Name>Untitled1</Name>
+    <ProgramVersion>3.1.4026.28</ProgramVersion>
+    <Application>{60d2e3b0-e4ed-4667-b5c6-1bc9032894ce}</Application>
+    <TypeSystem>{5e73d42b-3250-48c1-8d5f-b66aaae9b4b5}</TypeSystem>
+    <Implicit_Task_Info>{63e2a6ca-f660-4926-8553-6e4d8c684dd1}</Implicit_Task_Info>
+    <Implicit_KindOfTask>{9caf10b4-5b06-4e1f-9f76-f9f833a1b3df}</Implicit_KindOfTask>
+    <Implicit_Jitter_Distribution>{cc0d6751-36a5-47a8-99ab-9d921460b7f9}</Implicit_Jitter_Distribution>
+    <LibraryReferences>{1847ef94-a5d7-4f12-ba8d-fccad14484d3}</LibraryReferences>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Generated\DUT\ST_VC_InspectionResult.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Generated\DUT\ST_VC_MoveToPositionArgs.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Generated\DUT\ST_VC_MoveToPositionResult.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Generated\DUT\ST_VC_ReportModuleStateArgs.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Generated\GVL\GVL_VC_Methods.TcGVL">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Generated\POU\VC_Call_StartInspection.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Generated\POU\VC_Handle_MoveToPosition.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Generated\POU\VC_Handle_ReportModuleState.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\DUT\E_VC_LinkState.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\DUT\E_VC_MsgType.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\DUT\E_VC_SlotState.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\DUT\ST_VC_CtrlMsg.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\DUT\ST_VC_Diag.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\DUT\ST_VC_Header.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\DUT\ST_VC_InSlot.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\DUT\ST_VC_LinkData.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\DUT\ST_VC_MethodInfo.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\DUT\ST_VC_OutSlot.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\GVL\GVL_VC_Param.TcGVL">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_CancelOutSlot.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_CompleteInSlot.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_DecodeHeader.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_EncodeHeader.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_Framer.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_GetBool.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_GetFloat32.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_GetFloat32Array.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_GetFloat64.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_GetInt16.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_GetInt32.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_GetInt64.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_GetInt8.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_GetRaw.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_GetString.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_GetUInt16.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_GetUInt32.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_GetUInt64.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_GetUInt8.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_IsCallable.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_Link.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_MethodIndex.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_PutBool.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_PutFloat32.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_PutFloat32Array.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_PutFloat64.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_PutInt16.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_PutInt32.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_PutInt64.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_PutInt8.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_PutRaw.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_PutString.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_PutUInt16.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_PutUInt32.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_PutUInt64.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_PutUInt8.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_ReleaseOutSlot.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_ReserveOutSlot.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_SubmitOutSlot.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_TakeInSlot.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Libraries\POU\VC_Transport.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="PlcTask.TcTTO">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Test\GVL\GVL_VC.TcGVL">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Test\POU\FB_VC_LinkTest.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Test\POU\MAIN.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="DUTs" />
+    <Folder Include="Generated\DUT" />
+    <Folder Include="Generated\GVL" />
+    <Folder Include="Generated\POU" />
+    <Folder Include="GVLs" />
+    <Folder Include="Libraries" />
+    <Folder Include="Generated" />
+    <Folder Include="Libraries\GVL" />
+    <Folder Include="Libraries\DUT" />
+    <Folder Include="Libraries\POU" />
+    <Folder Include="Test" />
+    <Folder Include="Test\GVL" />
+    <Folder Include="Test\POU" />
+    <Folder Include="VISUs" />
+    <Folder Include="POUs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PlaceholderReference Include="Tc2_Standard">
+      <DefaultResolution>Tc2_Standard, * (Beckhoff Automation GmbH)</DefaultResolution>
+      <Namespace>Tc2_Standard</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="Tc2_System">
+      <DefaultResolution>Tc2_System, * (Beckhoff Automation GmbH)</DefaultResolution>
+      <Namespace>Tc2_System</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="Tc2_TcpIp">
+      <DefaultResolution>Tc2_TcpIp, * (Beckhoff Automation GmbH)</DefaultResolution>
+      <Namespace>Tc2_TcpIp</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="Tc3_Module">
+      <DefaultResolution>Tc3_Module, * (Beckhoff Automation GmbH)</DefaultResolution>
+      <Namespace>Tc3_Module</Namespace>
+      <SystemLibrary>true</SystemLibrary>
+    </PlaceholderReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Untitled1.tmc">
+      <SubType>Content</SubType>
+    </None>
+  </ItemGroup>
+  <ProjectExtensions>
+    <PlcProjectOptions>
+      <XmlArchive>
+  <Data>
+    <o xml:space="preserve" t="OptionKey">
+      <v n="Name">"&lt;ProjectRoot&gt;"</v>
+      <d n="SubKeys" t="Hashtable" ckt="String" cvt="OptionKey">
+        <v>{192FAD59-8248-4824-A8DE-9177C94C195A}</v>
+        <o>
+          <v n="Name">"{192FAD59-8248-4824-A8DE-9177C94C195A}"</v>
+          <d n="SubKeys" t="Hashtable" />
+          <d n="Values" t="Hashtable" />
+        </o>
+        <v>{29BD8D0C-3586-4548-BB48-497B9A01693F}</v>
+        <o>
+          <v n="Name">"{29BD8D0C-3586-4548-BB48-497B9A01693F}"</v>
+          <d n="SubKeys" t="Hashtable" ckt="String" cvt="OptionKey">
+            <v>NamingConventions</v>
+            <o>
+              <v n="Name">"NamingConventions"</v>
+              <d n="SubKeys" t="Hashtable" />
+              <d n="Values" t="Hashtable" />
+            </o>
+            <v>Rules</v>
+            <o>
+              <v n="Name">"Rules"</v>
+              <d n="SubKeys" t="Hashtable" />
+              <d n="Values" t="Hashtable" />
+            </o>
+          </d>
+          <d n="Values" t="Hashtable" />
+        </o>
+        <v>{40450F57-0AA3-4216-96F3-5444ECB29763}</v>
+        <o>
+          <v n="Name">"{40450F57-0AA3-4216-96F3-5444ECB29763}"</v>
+          <d n="SubKeys" t="Hashtable" />
+          <d n="Values" t="Hashtable" />
+        </o>
+        <v>{8A0FB252-96EB-4DCC-A5B4-B4804D05E2D6}</v>
+        <o>
+          <v n="Name">"{8A0FB252-96EB-4DCC-A5B4-B4804D05E2D6}"</v>
+          <d n="SubKeys" t="Hashtable" />
+          <d n="Values" t="Hashtable" ckt="String" cvt="Boolean">
+            <v>WriteLineIDs</v>
+            <v>False</v>
+          </d>
+        </o>
+        <v>{8F99A816-E488-41E4-9FA3-846536012284}</v>
+        <o>
+          <v n="Name">"{8F99A816-E488-41E4-9FA3-846536012284}"</v>
+          <d n="SubKeys" t="Hashtable" />
+          <d n="Values" t="Hashtable" ckt="String" cvt="String">
+            <v>DisabledWarningIds</v>
+            <v>410,5410</v>
+          </d>
+        </o>
+        <v>{eeeeeeee-3909-4298-8022-501ac3238667}</v>
+        <o>
+          <v n="Name">"{eeeeeeee-3909-4298-8022-501ac3238667}"</v>
+          <d n="SubKeys" t="Hashtable" />
+          <d n="Values" t="Hashtable" />
+        </o>
+        <v>{F66C7017-BDD8-4114-926C-81D6D687E35F}</v>
+        <o>
+          <v n="Name">"{F66C7017-BDD8-4114-926C-81D6D687E35F}"</v>
+          <d n="SubKeys" t="Hashtable" />
+          <d n="Values" t="Hashtable" ckt="String" cvt="Boolean">
+            <v>CalcActiveTransOnly</v>
+            <v>True</v>
+          </d>
+        </o>
+      </d>
+      <d n="Values" t="Hashtable" />
+    </o>
+  </Data>
+  <TypeList>
+    <Type n="Boolean">System.Boolean</Type>
+    <Type n="Hashtable">System.Collections.Hashtable</Type>
+    <Type n="OptionKey">{54dd0eac-a6d8-46f2-8c27-2f43c7e49861}</Type>
+    <Type n="String">System.String</Type>
+  </TypeList>
+</XmlArchive>
+    </PlcProjectOptions>
+  </ProjectExtensions>
+</Project>
