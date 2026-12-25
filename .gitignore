@@ -16,3 +16,4 @@ _Boot/
 *.xti.bak
 *.library
 *.compiled-library
+*.~u
