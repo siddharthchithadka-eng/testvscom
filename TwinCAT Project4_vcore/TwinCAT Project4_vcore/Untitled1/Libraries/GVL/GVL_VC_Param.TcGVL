@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
   <GVL Name="GVL_VC_Param" Id="{93122715-b8b2-44cd-8a1b-1c31686ed424}">
     <Declaration><![CDATA[VAR_GLOBAL CONSTANT
     // ---- Protocol (fixed, SPS-Konzept section 5) ----

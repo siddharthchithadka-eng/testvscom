@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
   <POU Name="MAIN" Id="{dae97adb-0ba1-4975-a175-8698335d6946}" SpecialFunc="None">
     <Declaration><![CDATA[PROGRAM MAIN
 VAR
@@ -7,6 +7,19 @@ VAR
     bInitDone  : BOOL;
     bEnable    : BOOL := TRUE;
     fbTest     : FB_VC_LinkTest;
+	// ---- Timing measurement ----
+    nNowMs         : UDINT;
+    // A) PLC -> .NET -> PLC  (StartInspection: Busy rising -> Done)
+    bBusyOld       : BOOL;
+    nSendStartMs   : UDINT;
+    nRoundTripMs   : UDINT;          // ◄ result A
+    // B) .NET -> PLC -> answer sent  (MoveToPosition: request processed -> answer frame sent)
+    nMoveOld       : UDINT;
+    nTxOld         : UDINT;
+    bWaitAnswer    : BOOL;
+    nReqInMs       : UDINT;
+    nAnswerMs      : UDINT;          // ◄ result B
+    nAnswerMaxMs   : UDINT;          // ◄ worst case B (jitter)
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[// Once at startup. NOTE: closes ALL TF6310 sockets of this runtime.
@@ -18,7 +31,30 @@ IF NOT bInitDone THEN
     END_IF
 END_IF
 
-fbTest(bEnable := bEnable AND bInitDone);]]></ST>
+fbTest(bEnable := bEnable AND bInitDone);
+nNowMs := TIME_TO_UDINT(TIME());
+
+// ---- A) PLC -> .NET -> PLC round trip ----
+IF fbTest.bInspBusy  AND NOT bBusyOld THEN                 // call started
+    nSendStartMs := nNowMs;
+END_IF
+IF bBusyOld AND NOT fbTest.bInspBusy AND fbTest.bInspDone THEN   // answer received
+    nRoundTripMs := nNowMs - nSendStartMs;
+END_IF
+bBusyOld := fbTest.bInspBusy;
+
+// ---- B) .NET request processed in PLC -> answer frame sent ----
+IF fbTest.nMoveRequests <> nMoveOld THEN                   // request from .NET processed
+    nReqInMs    := nNowMs;
+    nTxOld      := GVL_VC.LinkData.Diag.TxMessages;
+    bWaitAnswer := TRUE;
+END_IF
+IF bWaitAnswer AND (GVL_VC.LinkData.Diag.TxMessages <> nTxOld) THEN   // answer frame sent
+    nAnswerMs   := nNowMs - nReqInMs;
+    nAnswerMaxMs := MAX(nAnswerMaxMs, nAnswerMs);
+    bWaitAnswer := FALSE;
+END_IF
+nMoveOld := fbTest.nMoveRequests;]]></ST>
     </Implementation>
   </POU>
 </TcPlcObject>

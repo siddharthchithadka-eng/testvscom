@@ -73,15 +73,13 @@ END_IF]]></ST>
     <Method Name="HandleModuleState" Id="{649ca250-cbf9-4cea-9ee0-4951aeb21c82}">
       <Declaration><![CDATA[METHOD PRIVATE HandleModuleState]]></Declaration>
       <Implementation>
-        <ST><![CDATA[fbModuleState(Respond        := bRespondState,
-              ResponseStatus := VC_STATUS_OK,
-              Link           := GVL_VC.LinkData);
-IF fbModuleState.NewRequest AND NOT bRespondState THEN
-    nVisionState  := fbModuleState.Args.State;     // -> PackML tags
+        <ST><![CDATA[fbModuleState(Respond := FALSE, ResponseStatus := VC_STATUS_OK, Link := GVL_VC.LinkData);
+IF fbModuleState.NewRequest THEN
+    nVisionState  := fbModuleState.Args.State;
     nVisionAlarm  := fbModuleState.Args.AlarmId;
     nStateReports := nStateReports + 1;
-END_IF
-bRespondState := fbModuleState.NewRequest AND NOT bRespondState;]]></ST>
+    fbModuleState.RespondNow(stLink := GVL_VC.LinkData, nStatus := VC_STATUS_OK);
+END_IF]]></ST>
       </Implementation>
     </Method>
     <Method Name="HandleMove" Id="{94317b26-7e30-4cc2-8c60-f017fc9984ce}">
@@ -89,15 +87,14 @@ bRespondState := fbModuleState.NewRequest AND NOT bRespondState;]]></ST>
 // Answers one cycle after NewRequest so Respond gets a clean rising edge.]]></Declaration>
       <Implementation>
         <ST><![CDATA[stMoveResult.Accepted := bAcceptMove;
-fbMove(Respond        := bRespondMove,
-       ResponseStatus := SEL(fbMove.CancelRequested, VC_STATUS_OK, VC_STATUS_CANCELLED),
-       Result         := stMoveResult,
-       Link           := GVL_VC.LinkData);
-IF fbMove.NewRequest AND NOT bRespondMove THEN
-    lrLastPosition := fbMove.Args.Position;   // real cell: start axis here, answer when accepted
+fbMove(Respond := FALSE, ResponseStatus := VC_STATUS_OK, Result := stMoveResult, Link := GVL_VC.LinkData);
+IF fbMove.NewRequest THEN
+    lrLastPosition := fbMove.Args.Position;
     nMoveRequests  := nMoveRequests + 1;
-END_IF
-bRespondMove := fbMove.NewRequest AND NOT bRespondMove;]]></ST>
+    fbMove.RespondNow(stLink   := GVL_VC.LinkData,
+                      nStatus  := SEL(fbMove.CancelRequested, VC_STATUS_OK, VC_STATUS_CANCELLED),
+                      stResult := stMoveResult);
+END_IF]]></ST>
       </Implementation>
     </Method>
     <Method Name="RunLink" Id="{4dd0e148-70ef-4a9e-af08-00bdae30df79}">

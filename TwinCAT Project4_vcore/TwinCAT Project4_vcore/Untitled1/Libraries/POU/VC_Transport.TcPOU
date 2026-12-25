@@ -198,6 +198,25 @@ ErrorId := Id;
 Status  := UDINT_TO_DWORD(Raw);]]></ST>
       </Implementation>
     </Method>
+    <Method Name="SendNow" Id="{3932018f-b85e-4919-aab2-55547f523744}">
+      <Declaration><![CDATA[METHOD SendNow : BOOL
+VAR_IN_OUT
+    stLink : ST_VC_LinkData;
+END_VAR
+VAR_INPUT
+    nLen   : UDINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[SendNow := FALSE;
+IF (nStep = STEP_CONNECTED) AND NOT SendBusy AND (nLen > 0) THEN
+    fbSend(sSrvNetId := '', hSocket := hSocket, cbLen := nLen,
+           pSrc := ADR(stLink.TxFrame), bExecute := TRUE, tTimeout := TMO);
+    SendBusy := TRUE;
+    SendNow  := TRUE;
+END_IF]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="ServiceReceive" Id="{68fc7007-70df-4f0b-baa4-cad44efb0ec5}">
       <Declaration><![CDATA[METHOD PRIVATE ServiceReceive
 VAR_IN_OUT

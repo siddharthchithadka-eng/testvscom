@@ -26,7 +26,7 @@ END_VAR
 VAR
     fbTransport   : VC_Transport;
     fbFramer      : VC_Framer;
-    bSendReq      : BOOL;          // frame in TxFrame, waiting for transport to take it
+  	bSendReq      : BOOL;          // frame in TxFrame, waiting for transport to take it
     nTxLen        : UDINT;
     bHelloSent    : BOOL;
     nIdx          : UINT;
@@ -43,7 +43,7 @@ fbTransport(
     RemoteAddress := RemoteAddress,
     RemotePort    := RemotePort,
     LocalPort     := LocalPort,
-    SendRequest   := bSendReq,
+    SendRequest   := False,
     SendLen       := nTxLen,
     Link          := Link);
 IF fbTransport.SendBusy THEN
@@ -119,6 +119,13 @@ END_IF
 // ---- 6. Schedule at most one message ----
 IF (Link.State = VC_LS_HELLO) OR (Link.State = VC_LS_ONLINE) THEN
     THIS^.ScheduleSend(stLink := Link);
+END_IF
+
+// ---- 6b. Send the frame built in this cycle immediately ----
+IF bSendReq THEN                                 // a new frame was built in this cycle
+    IF fbTransport.SendNow(stLink := Link, nLen := nTxLen) THEN
+        bSendReq := FALSE;                       // frame handed to FB_SocketSend
+    END_IF
 END_IF
 
 // ---- 7. Outputs ----

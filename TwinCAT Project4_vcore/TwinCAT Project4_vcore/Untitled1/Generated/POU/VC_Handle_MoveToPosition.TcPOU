@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
   <POU Name="VC_Handle_MoveToPosition" Id="{5ed1a89d-1e7b-4e10-8533-468e394a8093}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK VC_Handle_MoveToPosition
 // GENERATED (vcgen template, Bausteindesign 10.2). Provides PLC method 600 MoveToPosition.
@@ -57,5 +57,35 @@ IF slot >= 0 THEN
     END_IF
 END_IF]]></ST>
     </Implementation>
+    <Method Name="RespondNow" Id="{1edaba62-0297-4c3a-9cc7-fac4c53a7b05}">
+      <Declaration><![CDATA[METHOD PUBLIC RespondNow : BOOL
+VAR_IN_OUT
+    stLink   : ST_VC_LinkData;
+END_VAR
+VAR_INPUT
+    nStatus  : UINT;
+    stResult : ST_VC_MoveToPositionResult;
+END_VAR
+VAR
+    nPos : UDINT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[RespondNow := FALSE;
+IF slot < 0 THEN
+    RETURN;
+END_IF
+IF (stLink.InSlots[slot].State <> VC_SS_IN_PROGRESS) OR (stLink.InSlots[slot].CallId <> callId) THEN
+    slot := -1; NewRequest := FALSE; CancelRequested := FALSE;
+    RETURN;
+END_IF
+nPos := 0;
+IF nStatus = VC_STATUS_OK THEN
+    VC_PutBool(Buf := stLink.InSlots[slot].Payload, Pos := nPos, Value := stResult.Accepted);
+END_IF
+VC_CompleteInSlot(Link := stLink, Slot := slot, Status := nStatus, Len := nPos);
+slot := -1; NewRequest := FALSE; CancelRequested := FALSE;
+RespondNow := TRUE;]]></ST>
+      </Implementation>
+    </Method>
   </POU>
 </TcPlcObject>

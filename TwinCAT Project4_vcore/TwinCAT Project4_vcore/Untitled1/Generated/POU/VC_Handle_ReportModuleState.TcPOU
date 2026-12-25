@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
   <POU Name="VC_Handle_ReportModuleState" Id="{8d574e22-64df-4d76-9a85-ff2d806c53a4}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK VC_Handle_ReportModuleState
 // GENERATED (vcgen template). Provides PLC method 500 ReportModuleState (no result payload).
@@ -51,5 +51,27 @@ IF slot >= 0 THEN
     END_IF
 END_IF]]></ST>
     </Implementation>
+    <Method Name="RespondNow" Id="{884bae09-9719-4c65-9e6b-d3e7938462fb}">
+      <Declaration><![CDATA[METHOD PUBLIC RespondNow : BOOL
+VAR_IN_OUT
+    stLink  : ST_VC_LinkData;
+END_VAR
+VAR_INPUT
+    nStatus : UINT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[RespondNow := FALSE;
+IF slot < 0 THEN
+    RETURN;
+END_IF
+IF (stLink.InSlots[slot].State <> VC_SS_IN_PROGRESS) OR (stLink.InSlots[slot].CallId <> callId) THEN
+    slot := -1; NewRequest := FALSE; CancelRequested := FALSE;
+    RETURN;
+END_IF
+VC_CompleteInSlot(Link := stLink, Slot := slot, Status := nStatus, Len := 0);
+slot := -1; NewRequest := FALSE; CancelRequested := FALSE;
+RespondNow := TRUE;]]></ST>
+      </Implementation>
+    </Method>
   </POU>
 </TcPlcObject>
