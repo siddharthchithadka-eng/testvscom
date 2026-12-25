@@ -43,7 +43,7 @@ fbTransport(
     RemoteAddress := RemoteAddress,
     RemotePort    := RemotePort,
     LocalPort     := LocalPort,
-    SendRequest   := False,
+    SendRequest   := FALSE,
     SendLen       := nTxLen,
     Link          := Link);
 IF fbTransport.SendBusy THEN
@@ -639,6 +639,7 @@ stLink.Diag.LastErrorId := Id;
 stLink.Diag.LastErrorMs := stLink.NowMs;
 IF Id = VC_ERR_PROTOCOL THEN
     stLink.Diag.ProtocolErrors := stLink.Diag.ProtocolErrors + 1;
+	//just change the error numbers
 END_IF]]></ST>
       </Implementation>
     </Method>
